@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import hashlib
+import html
 import os
 import re
 import shutil
@@ -94,6 +95,29 @@ def zip_addon(src_dir, addon_id, out_zip):
     return out_zip
 
 
+def write_index(docs_dir, title):
+    entries = []
+    for root, dirs, files in os.walk(docs_dir):
+        for fn in files:
+            if fn == 'index.html':
+                continue
+            full = os.path.join(root, fn)
+            rel = os.path.relpath(full, docs_dir).replace(os.sep, '/')
+            entries.append(rel)
+    entries.sort()
+    lines = [
+        '<!DOCTYPE html>',
+        '<html><head><meta charset="utf-8"><title>{}</title></head><body>'.format(html.escape(title)),
+        '<h1>{}</h1>'.format(html.escape(title)),
+        '<ul>',
+    ]
+    for rel in entries:
+        lines.append('<li><a href="{0}">{0}</a></li>'.format(html.escape(rel, quote=True)))
+    lines += ['</ul>', '</body></html>', '']
+    with open(os.path.join(docs_dir, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines))
+
+
 def main():
     addon_sources = discover_addon_sources()
     if not addon_sources:
@@ -113,6 +137,9 @@ def main():
     repo_ver = addon_version(os.path.join(REPO_SRC, 'addon.xml'))
     repo_zip = os.path.join(DOCS, REPO_ID, "{}-{}.zip".format(REPO_ID, repo_ver))
     zip_addon(REPO_SRC, REPO_ID, repo_zip)
+    # Also put the repository zip at the root so it is easy to install from the
+    # file manager source (like standard GitHub-hosted Kodi repositories).
+    shutil.copyfile(repo_zip, os.path.join(DOCS, "{}-{}.zip".format(REPO_ID, repo_ver)))
 
     bodies = [addon_body(os.path.join(REPO_SRC, 'addon.xml'))]
     print("Base URL : {}".format(BASE_URL))
@@ -136,6 +163,8 @@ def main():
     md5 = hashlib.md5(addons_xml.encode('utf-8')).hexdigest()
     with open(os.path.join(DOCS, 'addons.xml.md5'), 'w', encoding='utf-8') as f:
         f.write(md5 + '\n')
+
+    write_index(DOCS, REPO_NAME)
 
     print("addons.xml md5: {}".format(md5))
     print("Files in docs/:")
