@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings>
+  <category label="General">
+    <setting id="output_dir" type="folder" label="Output folder" default="/storage/videos"/>
+    <setting id="basename" type="text" label="Playlist base name" default="0925"/>
+    <setting id="aceserver" type="text" label="AceStream server (host:port)" default="127.0.0.1:6878"/>
+    <setting id="prev_hours" type="number" label="Keep cached channels for (hours)" default="24"/>
+  </category>
+</settings>

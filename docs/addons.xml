@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addons>
+<addon id="repository.station" name="Station Repository" version="1.0.0" provider-name="station">
+  <requires>
+    <import addon="xbmc.addon" version="12.0.0"/>
+  </requires>
+  <extension point="xbmc.addon.repository" name="Station Repository">
+    <info compressed="false">https://svdmk.github.io/kodi-repo/addons.xml</info>
+    <checksum>https://svdmk.github.io/kodi-repo/addons.xml.md5</checksum>
+    <datadir zip="true">https://svdmk.github.io/kodi-repo/</datadir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Station Repository</summary>
+    <summary lang="bg_BG">Station Repository</summary>
+    <description lang="en_GB">Kodi add-on repository hosted on GitHub Pages.</description>
+    <description lang="bg_BG">Kodi хранилище за add-on-и, хоствано в GitHub Pages.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-only</license>
+  </extension>
+</addon>
+<addon id="script.acestream.playlist" name="AceStream Playlist Generator" version="1.0.0" provider-name="station">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Generate AceStream M3U playlists</summary>
+    <summary lang="bg_BG">Генериране на AceStream M3U плейлисти</summary>
+    <description lang="en_GB">Downloads the AceStream channel list and writes M3U playlists to a folder. Start it manually from Program add-ons; the playlist is saved to /storage/videos by default.</description>
+    <description lang="bg_BG">Сваля списъка с AceStream канали и записва M3U плейлисти в избрана папка. Стартира се ръчно от Program add-ons; по подразбиране плейлистът се запазва в /storage/videos.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-only</license>
+  </extension>
+</addon>
+</addons>
