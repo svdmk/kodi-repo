@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 # The repository add-on id/name. Change via env vars if you prefer another name.
 REPO_ID = os.environ.get('REPO_ADDON_ID', 'repository.station')
 REPO_NAME = os.environ.get('REPO_NAME', 'Station Repository')
+REPO_VERSION = os.environ.get('REPO_VERSION', '1.0.1')
 REPO_SRC = os.path.join(ROOT, REPO_ID)
 DOCS = os.path.join(ROOT, 'docs')
 
@@ -21,14 +22,16 @@ GITHUB_REPO = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('GITHUB_REPO'
 BASE_URL = "https://{}.github.io/{}/".format(GITHUB_USER, GITHUB_REPO)
 
 REPO_ADDON_XML = u'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="{repo_id}" name="{repo_name}" version="1.0.0" provider-name="station">
+<addon id="{repo_id}" name="{repo_name}" version="{repo_version}" provider-name="station">
   <requires>
     <import addon="xbmc.addon" version="12.0.0"/>
   </requires>
   <extension point="xbmc.addon.repository" name="{repo_name}">
-    <info compressed="false">{base}addons.xml</info>
-    <checksum>{base}addons.xml.md5</checksum>
-    <datadir zip="true">{base}</datadir>
+    <dir>
+      <info compressed="false">{base}addons.xml</info>
+      <checksum>{base}addons.xml.md5</checksum>
+      <datadir zip="true">{base}</datadir>
+    </dir>
   </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">{repo_name}</summary>
@@ -129,7 +132,8 @@ def main():
 
     os.makedirs(REPO_SRC, exist_ok=True)
     with open(os.path.join(REPO_SRC, 'addon.xml'), 'w', encoding='utf-8') as f:
-        f.write(REPO_ADDON_XML.format(repo_id=REPO_ID, repo_name=REPO_NAME, base=BASE_URL))
+        f.write(REPO_ADDON_XML.format(repo_id=REPO_ID, repo_name=REPO_NAME,
+                                      repo_version=REPO_VERSION, base=BASE_URL))
     first_icon = os.path.join(addon_sources[0], 'icon.png')
     if os.path.isfile(first_icon):
         shutil.copyfile(first_icon, os.path.join(REPO_SRC, 'icon.png'))
