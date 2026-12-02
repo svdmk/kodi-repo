@@ -26,13 +26,6 @@ def _fix_chan_name(name):
     return re.sub(r'[\x00-\x1F]', '', name)
 
 
-def _fix_filename(fname):
-    fname = _as_text(fname)
-    for char in [u'"', u'\\', u'/', u':', u'|', u'?', u'*', u'<', u'>']:
-        fname = fname.replace(char, u'_')
-    return fname.strip()
-
-
 def _write_m3u_entry(f, cat, name, infohash, aceserver):
     cat = _as_text(cat)
     name = _as_text(name)
@@ -41,34 +34,18 @@ def _write_m3u_entry(f, cat, name, infohash, aceserver):
 
 
 def write_files(chns, out_dir, basename, aceserver, log=None):
-    written = []
     main_fn = os.path.join(out_dir, u"{}.m3u".format(basename))
+    sorted_names = sorted(chns.keys(), key=lambda s: s.upper())
+
     with io.open(main_fn, "wt", encoding="utf-8") as f:
         f.write(u"#EXTM3U\n")
-        sorted_names = sorted(chns.keys(), key=lambda s: s.upper())
-        categories = set()
         for name in sorted_names:
             c = chns[name]
             _write_m3u_entry(f, c['cat'], c['name'], c['infohash'], aceserver)
-            categories.add(c['cat'])
-    written.append(main_fn)
-
-    for cat in categories:
-        cat_fix = _fix_filename(cat)
-        if not cat_fix:
-            continue
-        cat_fn = os.path.join(out_dir, u"{}.{}.m3u".format(basename, cat_fix))
-        with io.open(cat_fn, "wt", encoding="utf-8") as f:
-            f.write(u"#EXTM3U\n")
-            for name in sorted_names:
-                c = chns[name]
-                if c['cat'] == cat:
-                    _write_m3u_entry(f, c['cat'], c['name'], c['infohash'], aceserver)
-        written.append(cat_fn)
 
     if log:
-        log("wrote {} playlist files to {}".format(len(written), out_dir))
-    return written
+        log("wrote {} ({} channels)".format(main_fn, len(chns)))
+    return [main_fn]
 
 
 def get_channel_list(prev_path, chn_exp_time, log=None):

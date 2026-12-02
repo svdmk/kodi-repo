@@ -68,8 +68,8 @@ def main():
         return
 
     progress.close()
-    log("generated {} files ({} channels)".format(len(written), len(chns)))
-    notify("Saved {} channels to {}".format(len(chns), out_dir))
+    log("generated {} ({} channels)".format(written[0], len(chns)))
+    notify("Saved {} channels to {}".format(len(chns), os.path.basename(written[0])))
 
 
 if __name__ == '__main__':

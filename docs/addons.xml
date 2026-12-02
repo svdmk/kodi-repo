@@ -20,7 +20,7 @@
     <license>GPL-2.0-only</license>
   </extension>
 </addon>
-<addon id="script.acestream.playlist" name="AceStream Playlist Generator" version="1.0.0" provider-name="station">
+<addon id="script.acestream.playlist" name="AceStream Playlist Generator" version="1.1.0" provider-name="station">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -28,10 +28,10 @@
     <provides>executable</provides>
   </extension>
   <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">Generate AceStream M3U playlists</summary>
-    <summary lang="bg_BG">Генериране на AceStream M3U плейлисти</summary>
-    <description lang="en_GB">Downloads the AceStream channel list and writes M3U playlists to a folder. Start it manually from Program add-ons; the playlist is saved to /storage/videos by default.</description>
-    <description lang="bg_BG">Сваля списъка с AceStream канали и записва M3U плейлисти в избрана папка. Стартира се ръчно от Program add-ons; по подразбиране плейлистът се запазва в /storage/videos.</description>
+    <summary lang="en_GB">Generate AceStream M3U playlist</summary>
+    <summary lang="bg_BG">Генериране на AceStream M3U плейлист</summary>
+    <description lang="en_GB">Downloads the AceStream channel list and writes a single M3U playlist (0925.m3u) to a folder. Start it manually from Program add-ons; the playlist is saved to /storage/videos by default.</description>
+    <description lang="bg_BG">Сваля списъка с AceStream канали и записва само един M3U плейлист (0925.m3u) в избрана папка. Стартира се ръчно от Program add-ons; по подразбиране плейлистът се запазва в /storage/videos.</description>
     <platform>all</platform>
     <license>GPL-2.0-only</license>
   </extension>
